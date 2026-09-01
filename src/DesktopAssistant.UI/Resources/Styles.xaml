@@ -1,0 +1,123 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Color Palette - Premium Dark Theme -->
+    <Color x:Key="PrimaryBg">#0f0e17</Color>
+    <Color x:Key="SecondaryBg">#1a1a2e</Color>
+    <Color x:Key="SurfaceBg">#16213e</Color>
+    <Color x:Key="AccentPrimary">#6c63ff</Color>
+    <Color x:Key="AccentSecondary">#a855f7</Color>
+    <Color x:Key="AccentGlow">#818cf8</Color>
+    <Color x:Key="TextPrimary">#e2e8f0</Color>
+    <Color x:Key="TextSecondary">#94a3b8</Color>
+    <Color x:Key="TextMuted">#64748b</Color>
+    <Color x:Key="UserBubble">#2d2b55</Color>
+    <Color x:Key="AssistantBubble">#16213e</Color>
+    <Color x:Key="Success">#22c55e</Color>
+    <Color x:Key="Warning">#f59e0b</Color>
+    <Color x:Key="Error">#ef4444</Color>
+    <Color x:Key="BorderColor">#2a2a4a</Color>
+
+    <SolidColorBrush x:Key="PrimaryBgBrush" Color="{StaticResource PrimaryBg}" />
+    <SolidColorBrush x:Key="SecondaryBgBrush" Color="{StaticResource SecondaryBg}" />
+    <SolidColorBrush x:Key="SurfaceBgBrush" Color="{StaticResource SurfaceBg}" />
+    <SolidColorBrush x:Key="AccentPrimaryBrush" Color="{StaticResource AccentPrimary}" />
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="{StaticResource AccentSecondary}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="UserBubbleBrush" Color="{StaticResource UserBubble}" />
+    <SolidColorBrush x:Key="AssistantBubbleBrush" Color="{StaticResource AssistantBubble}" />
+
+    <!-- Accent Gradient -->
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource AccentPrimary}" Offset="0" />
+        <GradientStop Color="{StaticResource AccentSecondary}" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Header Gradient -->
+    <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#1a1a2e" Offset="0" />
+        <GradientStop Color="#0f0e17" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Typography -->
+    <FontFamily x:Key="AppFont">Segoe UI Variable, Segoe UI, Arial</FontFamily>
+
+    <!-- Button Style -->
+    <Style x:Key="AccentButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AccentGradient}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Opacity" Value="0.85" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Opacity" Value="0.7" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TextBox Style -->
+    <Style x:Key="ChatInput" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource SecondaryBgBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="CaretBrush" Value="{StaticResource AccentPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="14,12" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="0" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentPrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ScrollBar Style (thin & modern) -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="6" />
+        <Setter Property="Background" Value="Transparent" />
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Height" Value="6" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

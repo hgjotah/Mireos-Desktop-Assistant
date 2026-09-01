@@ -1,0 +1,45 @@
+# Build and publish output
+**/bin/
+**/obj/
+publish/
+.scratch/
+artifacts/
+
+# IDE and user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs, temporary recordings and downloaded models
+*.log
+*.tmp
+*.wav
+ggml-*.bin
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+appsettings.local.json
+**/secrets.json
+**/credentials.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+
+# Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
